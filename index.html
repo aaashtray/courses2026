@@ -1,0 +1,370 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>МАИ — Маркетинг и стратегия 2026: обратная связь</title>
+<style>
+:root {
+  --bg:#f6f3ee; --card:#fffaf5; --text:#171717; --muted:#6f675e; --line:#e5dccf; --white:#fff;
+  --green:#1f8a4c; --green-bg:#dcfce7; --yellow:#94610f; --yellow-bg:#fef3c7;
+  --orange:#b45309; --orange-bg:#ffedd5; --red:#b42318; --red-bg:#fee2e2; --ink:#111827;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text);font-family:Inter,Arial,sans-serif;line-height:1.5}
+header{max-width:1120px;margin:0 auto;padding:46px 24px 22px}
+h1{font-size:clamp(34px,5vw,58px);line-height:1.02;margin:0 0 14px;letter-spacing:-.04em}
+.lead{font-size:18px;color:var(--muted);max-width:820px;margin:0}
+.wrap{max-width:1120px;margin:0 auto;padding:0 24px 64px}
+.notice{background:#111;color:#fff;border-radius:24px;padding:18px 20px;margin:18px 0 20px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:18px 0 24px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:16px 18px;box-shadow:0 8px 24px rgba(0,0,0,.04)}
+.stat b{font-size:28px;display:block;letter-spacing:-.02em} .stat span{color:var(--muted);font-size:14px}
+.students-panel{background:var(--card);border:1px solid var(--line);border-radius:24px;margin:0 0 22px;overflow:hidden;box-shadow:0 8px 24px rgba(0,0,0,.04)}
+.students-toggle{width:100%;border:0;background:transparent;padding:18px 20px;display:flex;justify-content:space-between;align-items:center;cursor:pointer;font-size:18px;font-weight:800;color:var(--ink)}
+.students-content{display:none;border-top:1px solid var(--line);padding:16px 20px 20px}
+.students-panel.open .students-content{display:block}
+.table-wrap{border:1px solid var(--line);border-radius:16px;background:#fff;overflow:visible}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{padding:10px 12px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{position:sticky;top:0;background:#fff8ee;z-index:1}
+.toolbar{display:flex;gap:10px;flex-wrap:wrap;margin:0 0 18px}
+.filter{border:1px solid var(--line);background:#fff;border-radius:999px;padding:10px 14px;cursor:pointer;font-weight:700;color:var(--ink)}
+.filter.active{background:#111;color:#fff;border-color:#111}
+.grid{display:grid;gap:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:24px;box-shadow:0 10px 28px rgba(0,0,0,.045);overflow:hidden}
+.card-head{padding:20px 22px;display:grid;grid-template-columns:1fr 220px;gap:18px;align-items:start}
+.eyebrow{color:var(--muted);font-weight:700;font-size:14px;margin-bottom:3px}
+h2{font-size:26px;line-height:1.1;margin:0 0 8px;letter-spacing:-.02em}
+.summary-text{margin:0 0 12px;color:#34302b;max-width:760px}
+.tags-line{display:flex;align-items:center;gap:8px;flex-wrap:wrap;color:var(--muted);font-size:14px}
+.tag{display:inline-block;background:#fff;border:1px solid var(--line);border-radius:999px;padding:5px 9px;color:#342f2a;font-weight:700;font-size:13px}
+.side{display:flex;flex-direction:column;align-items:flex-end;gap:8px}
+.status,.mini-status{display:inline-block;border-radius:999px;padding:6px 10px;font-weight:800;font-size:13px;white-space:nowrap}
+.pass{background:var(--green-bg);color:var(--green)} .comments{background:var(--yellow-bg);color:var(--yellow)} .revise{background:var(--orange-bg);color:var(--orange)} .fail{background:var(--red-bg);color:var(--red)}
+.grade{font-size:13px;color:var(--muted);font-weight:700}
+.toggle{border:1px solid #111;background:#111;color:#fff;border-radius:999px;padding:10px 14px;cursor:pointer;font-weight:800;min-width:132px}
+.details{display:none;padding:0 22px 24px;border-top:1px solid var(--line)}
+.card.open .details{display:block}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:20px}
+.box{background:#fff;border:1px solid var(--line);border-radius:18px;padding:16px}
+h3{margin:0 0 10px;font-size:17px} ul{margin:0;padding-left:20px} li{margin:6px 0}
+.main-comment{font-size:18px;background:#111;color:#fff;border-radius:20px;padding:18px;margin:20px 0 0}
+.image-block{margin-top:20px} .image-block img{width:100%;max-height:760px;object-fit:contain;border-radius:20px;border:1px solid var(--line);background:#fff}
+.caption{font-size:14px;color:var(--muted);margin-top:8px} .close{margin-top:20px;background:#fff;color:#111;border-color:var(--line)}
+.footer{margin-top:30px;color:var(--muted);font-size:14px}
+@media(max-width:860px){
+  .stats{grid-template-columns:1fr 1fr} .card-head{grid-template-columns:1fr} .side{align-items:flex-start} .cols{grid-template-columns:1fr}
+}
+@media(max-width:560px){.stats{grid-template-columns:1fr} th,td{font-size:13px;padding:8px}}
+</style>
+</head>
+<body>
+<header>
+  <h1>Обратная связь по курсовым</h1>
+  <p class="lead">МАИ · «Маркетинг и стратегия 2026». Здесь собраны статусы команд, комментарии по работам и список студентов.</p>
+</header>
+<main class="wrap">
+  <div class="notice">Работы со статусом «нужна доработка» можно улучшить и пересдать. Статус «не сдал» стоит у студентов, которых не удалось найти ни в одной команде.</div>
+  <div class="stats">
+    <div class="stat"><b>12</b><span>сдал</span></div>
+    <div class="stat"><b>17</b><span>сдал с комментариями</span></div>
+    <div class="stat"><b>9</b><span>нужна доработка</span></div>
+    <div class="stat"><b>10</b><span>не сдал</span></div>
+  </div>
+
+  <section class="students-panel" id="students">
+    <button class="students-toggle" type="button">Список студентов <span>Показать ↓</span></button>
+    <div class="students-content">
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>ФИО</th><th>Команда</th><th>Статус</th></tr></thead>
+          <tbody><tr><td>Гальчуткин Д.В.</td><td>Бродяги team</td><td><span class="mini-status pass">🟢 Сдал</span></td></tr><tr><td>Горбачёв А.Е.</td><td>Растоманы</td><td><span class="mini-status pass">🟢 Сдал</span></td></tr><tr><td>Данов Ю.В.</td><td>Бродяги team</td><td><span class="mini-status pass">🟢 Сдал</span></td></tr><tr><td>Дубаев Х.А.</td><td>Бродяги team</td><td><span class="mini-status pass">🟢 Сдал</span></td></tr><tr><td>Елова В.В.</td><td>Лафа</td><td><span class="mini-status pass">🟢 Сдал</span></td></tr><tr><td>Калачев С.М.</td><td>Растоманы</td><td><span class="mini-status pass">🟢 Сдал</span></td></tr><tr><td>Корнилова А.А.</td><td>Лафа</td><td><span class="mini-status pass">🟢 Сдал</span></td></tr><tr><td>Петров А.В.</td><td>Растоманы</td><td><span class="mini-status pass">🟢 Сдал</span></td></tr><tr><td>Файзуллин А.Р.</td><td>Лафа</td><td><span class="mini-status pass">🟢 Сдал</span></td></tr><tr><td>Филиппов Д.А.</td><td>Растоманы</td><td><span class="mini-status pass">🟢 Сдал</span></td></tr><tr><td>Фоменко Г.В.</td><td>Лафа</td><td><span class="mini-status pass">🟢 Сдал</span></td></tr><tr><td>Хамидиллоев М.Х.</td><td>Бродяги team</td><td><span class="mini-status pass">🟢 Сдал</span></td></tr><tr><td>Алексеев П.М.</td><td>Четверо против логики</td><td><span class="mini-status comments">🟡 Сдал с комментариями</span></td></tr><tr><td>Антонов И.А.</td><td>WW Team</td><td><span class="mini-status comments">🟡 Сдал с комментариями</span></td></tr><tr><td>Барденков Т.Д.</td><td>WW Team</td><td><span class="mini-status comments">🟡 Сдал с комментариями</span></td></tr><tr><td>Бедретдинов А.М.</td><td>Четверо против логики</td><td><span class="mini-status comments">🟡 Сдал с комментариями</span></td></tr><tr><td>Бондарь К.Е.</td><td>Четверо против логики</td><td><span class="mini-status comments">🟡 Сдал с комментариями</span></td></tr><tr><td>Заболотнов С.К.</td><td>WW Team</td><td><span class="mini-status comments">🟡 Сдал с комментариями</span></td></tr><tr><td>Кодиров А.А.</td><td>WW Team</td><td><span class="mini-status comments">🟡 Сдал с комментариями</span></td></tr><tr><td>Кудряшев Д.А.</td><td>WW Team</td><td><span class="mini-status comments">🟡 Сдал с комментариями</span></td></tr><tr><td>Орехов И.А.</td><td>Четверо против логики</td><td><span class="mini-status comments">🟡 Сдал с комментариями</span></td></tr><tr><td>Пильнов А.Д.</td><td>дренажная вода4</td><td><span class="mini-status comments">🟡 Сдал с комментариями</span></td></tr><tr><td>Сакульцанов В.А.</td><td>дренажная вода4</td><td><span class="mini-status comments">🟡 Сдал с комментариями</span></td></tr><tr><td>Синицин А.А.</td><td>WW Team</td><td><span class="mini-status comments">🟡 Сдал с комментариями</span></td></tr><tr><td>Стефановский М.Л.</td><td>Четверо против логики</td><td><span class="mini-status comments">🟡 Сдал с комментариями</span></td></tr><tr><td>Теленков К.Д.</td><td>дренажная вода4</td><td><span class="mini-status comments">🟡 Сдал с комментариями</span></td></tr><tr><td>Федоров Н.А.</td><td>дренажная вода4</td><td><span class="mini-status comments">🟡 Сдал с комментариями</span></td></tr><tr><td>Фетисов С.А.</td><td>дренажная вода4</td><td><span class="mini-status comments">🟡 Сдал с комментариями</span></td></tr><tr><td>Хрыпов И.С.</td><td>Четверо против логики</td><td><span class="mini-status comments">🟡 Сдал с комментариями</span></td></tr><tr><td>Варыгин Р.А.</td><td>Бананчики</td><td><span class="mini-status revise">🟠 Нужна доработка</span></td></tr><tr><td>Везьменова К.А.</td><td>Бананчики</td><td><span class="mini-status revise">🟠 Нужна доработка</span></td></tr><tr><td>Григорьев Г.В.</td><td>Здесь могла быть ваша реклама</td><td><span class="mini-status revise">🟠 Нужна доработка</span></td></tr><tr><td>Егоркина А.Е.</td><td>Бананчики</td><td><span class="mini-status revise">🟠 Нужна доработка</span></td></tr><tr><td>Коровичев А.А.</td><td>Бананчики</td><td><span class="mini-status revise">🟠 Нужна доработка</span></td></tr><tr><td>Круглянкин В.С.</td><td>Здесь могла быть ваша реклама</td><td><span class="mini-status revise">🟠 Нужна доработка</span></td></tr><tr><td>Матвеева (Облетова) А.И.</td><td>Здесь могла быть ваша реклама</td><td><span class="mini-status revise">🟠 Нужна доработка</span></td></tr><tr><td>Наумов Н.А.</td><td>Здесь могла быть ваша реклама</td><td><span class="mini-status revise">🟠 Нужна доработка</span></td></tr><tr><td>Филонов Д.К.</td><td>Здесь могла быть ваша реклама</td><td><span class="mini-status revise">🟠 Нужна доработка</span></td></tr><tr><td>Абдуллин Т.И.</td><td>—</td><td><span class="mini-status fail">🔴 Не сдал</span></td></tr><tr><td>Астрихинская А.А.</td><td>—</td><td><span class="mini-status fail">🔴 Не сдал</span></td></tr><tr><td>Кирюшин А.М.</td><td>—</td><td><span class="mini-status fail">🔴 Не сдал</span></td></tr><tr><td>Косолапова А.Д.</td><td>—</td><td><span class="mini-status fail">🔴 Не сдал</span></td></tr><tr><td>Крылова Е.К.</td><td>—</td><td><span class="mini-status fail">🔴 Не сдал</span></td></tr><tr><td>Лукьянчук Я.Д.</td><td>—</td><td><span class="mini-status fail">🔴 Не сдал</span></td></tr><tr><td>Петров А.А.</td><td>—</td><td><span class="mini-status fail">🔴 Не сдал</span></td></tr><tr><td>Попов В.Д.</td><td>—</td><td><span class="mini-status fail">🔴 Не сдал</span></td></tr><tr><td>Путивцева А.Д.</td><td>—</td><td><span class="mini-status fail">🔴 Не сдал</span></td></tr><tr><td>Строилов Д.А.</td><td>—</td><td><span class="mini-status fail">🔴 Не сдал</span></td></tr></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <div class="toolbar" aria-label="Фильтры">
+    <button class="filter active" data-filter="all">Все команды</button>
+    <button class="filter" data-filter="Сдал">Сдал</button>
+    <button class="filter" data-filter="Сдал с комментариями">Сдал с комментариями</button>
+    <button class="filter" data-filter="Нужна доработка">Нужна доработка</button>
+  </div>
+
+  <section class="grid">
+    
+<section class="card" data-status="Сдал">
+  <div class="card-head">
+    <div>
+      <div class="eyebrow">ВкусВилл — «Разрешённая слабость»</div>
+      <h2>Лафа</h2>
+      <p class="summary-text">Одна из лучших работ курса: сильный инсайт, грамотная стратегия и качественная проработка идеи.</p>
+      <div class="tags-line"><b>Что особенно получилось:</b> <span class="tag">каскад</span><span class="tag">инсайт</span><span class="tag">продуктовая логика</span><span class="tag">креатив</span></div>
+    </div>
+    <div class="side">
+      <span class="status pass">🟢 Сдал</span>
+      <span class="grade">Высокая оценка</span>
+      <button class="toggle" type="button" aria-expanded="false">Подробнее ↓</button>
+    </div>
+  </div>
+  <div class="details">
+    <div class="cols">
+      <div class="box">
+        <h3>Что получилось</h3>
+        <ul><li>Один из самых сильных инсайтов среди всех работ: «слабость — это нормально» точно попадает в реальную жизнь.</li><li>Отличная стратегическая связка в каскаде: бизнес → привычка → правило.</li><li>Идея встроена в продукт: «разрешённый список» выглядит почти как готовая продуктовая фича.</li><li>Понятное и живое сообщение, которое может жить в интерфейсе.</li><li>Видно продуктовое мышление, а не только коммуникацию.</li></ul>
+      </div>
+      <div class="box">
+        <h3>Что можно улучшить</h3>
+        <ul><li>Можно сделать идею чуть острее в формулировках.</li><li>Полезно дополнительно показать, как идея работает в разных точках контакта.</li></ul>
+      </div>
+    </div>
+    <div class="main-comment">Очень сильная работа с точки зрения стратегии и продуктового мышления. Отлично собран каскад и доведена идея до уровня реального продукта и креатива.</div>
+    <div class="image-block"><img src="assets/lafa-storyboard.jpeg" alt="Лафа — визуализация"><div class="caption">Раскадровка креативной идеи.</div></div>
+    <button class="toggle close" type="button" aria-expanded="true">Свернуть ↑</button>
+  </div>
+</section>
+<section class="card" data-status="Сдал">
+  <div class="card-head">
+    <div>
+      <div class="eyebrow">RuDesktop</div>
+      <h2>Растоманы</h2>
+      <p class="summary-text">Одна из лучших работ курса, особенно с точки зрения понимания рынка и логики B2B.</p>
+      <div class="tags-line"><b>Что особенно получилось:</b> <span class="tag">сегмент</span><span class="tag">инсайт</span><span class="tag">B2B-логика</span><span class="tag">креатив</span></div>
+    </div>
+    <div class="side">
+      <span class="status pass">🟢 Сдал</span>
+      <span class="grade">Высокая оценка</span>
+      <button class="toggle" type="button" aria-expanded="false">Подробнее ↓</button>
+    </div>
+  </div>
+  <div class="details">
+    <div class="cols">
+      <div class="box">
+        <h3>Что получилось</h3>
+        <ul><li>Очень сильное понимание аудитории и рынка: видно, что команда хорошо чувствует IT-реальность.</li><li>Гениально назван сегмент: «не до IT — недо IT» сразу объясняет аудиторию и проблему.</li><li>Сильный инсайт: хаос инструментов, ручная поддержка и беготня между задачами.</li><li>Отличный каскад: логика от бизнеса до коммуникации выстроена без разрывов.</li><li>Удачная креативная идея: «не всё в IT нужно чинить ногами» хорошо ложится в ролик.</li><li>Воронка выглядит реалистично для B2B.</li></ul>
+      </div>
+      <div class="box">
+        <h3>Что можно улучшить</h3>
+        <ul><li>Сообщение можно упростить, чтобы оно звучало менее презентационно.</li><li>Креатив можно сделать жёстче: сильнее раскрыть абсурд «курьерства» внутри IT.</li></ul>
+      </div>
+    </div>
+    <div class="main-comment">Очень точная и живая работа: сильное понимание аудитории, отличный инсайт и грамотно собранная стратегия.</div>
+    
+    <button class="toggle close" type="button" aria-expanded="true">Свернуть ↑</button>
+  </div>
+</section>
+<section class="card" data-status="Сдал">
+  <div class="card-head">
+    <div>
+      <div class="eyebrow">Шахматы как игра</div>
+      <h2>Бродяги team</h2>
+      <p class="summary-text">Одна из лучших работ курса: сильная сегментация, понятный инсайт и проработанный креатив.</p>
+      <div class="tags-line"><b>Что особенно получилось:</b> <span class="tag">сегмент</span><span class="tag">инсайт</span><span class="tag">сообщение</span><span class="tag">креатив</span></div>
+    </div>
+    <div class="side">
+      <span class="status pass">🟢 Сдал</span>
+      <span class="grade">Высокая оценка</span>
+      <button class="toggle" type="button" aria-expanded="false">Подробнее ↓</button>
+    </div>
+  </div>
+  <div class="details">
+    <div class="cols">
+      <div class="box">
+        <h3>Что получилось</h3>
+        <ul><li>Отличная работа с сегментами: «дофаминовые интеллектуалы» и «гедонисты шахмат» — ярко и понятно.</li><li>Сильный инсайт: «хочу чувствовать себя умным, но не хочу напрягаться».</li><li>Каскад рабочий: новая аудитория, вовлечённость и монетизация связаны с продуктом.</li><li>Хорошее сообщение: «Забудь всё, что ты знал о шахматах. Теперь это игра».</li><li>Есть полноценный сценарий ролика, а не только общая идея.</li></ul>
+      </div>
+      <div class="box">
+        <h3>Что можно улучшить</h3>
+        <ul><li>Каскад можно сделать точнее: выбрать главный драйвер роста.</li><li>Креатив можно усилить через более резкий контраст «до/после».</li><li>Можно выбрать один главный сегмент и сделать идею ещё более сфокусированной.</li></ul>
+      </div>
+    </div>
+    <div class="main-comment">Сильная работа с яркими сегментами, точным инсайтом и понятной идеей. Хорошо собрана связка от аудитории до креатива.</div>
+    
+    <button class="toggle close" type="button" aria-expanded="true">Свернуть ↑</button>
+  </div>
+</section>
+<section class="card" data-status="Сдал с комментариями">
+  <div class="card-head">
+    <div>
+      <div class="eyebrow">Телеканал «Ю» — «Мама в 16»</div>
+      <h2>дренажная вода4</h2>
+      <p class="summary-text">Сильная работа с ярким сегментом, хорошим сообщением и удачной креативной идеей.</p>
+      <div class="tags-line"><b>Что особенно получилось:</b> <span class="tag">сегмент</span><span class="tag">сообщение</span><span class="tag">креатив</span><span class="tag">воронка</span></div>
+    </div>
+    <div class="side">
+      <span class="status comments">🟡 Сдал с комментариями</span>
+      <span class="grade">Высокая оценка</span>
+      <button class="toggle" type="button" aria-expanded="false">Подробнее ↓</button>
+    </div>
+  </div>
+  <div class="details">
+    <div class="cols">
+      <div class="box">
+        <h3>Что получилось</h3>
+        <ul><li>Очень сильная работа с сегментом: «эстетика бытового трэша» — живое и точное название.</li><li>Каскад логичный и рабочий: видно, что команда подумала над связкой бизнес → маркетинг → коммуникация.</li><li>Хорошо сформулировано сообщение.</li><li>Креатив с делением реальностей работает за счёт понятного эмоционального контраста.</li><li>Опросы и вовлекающие механики по воронке — хороший ход.</li></ul>
+      </div>
+      <div class="box">
+        <h3>Что можно улучшить</h3>
+        <ul><li>Стратегию можно чуть сфокусировать.</li><li>Часть активаций выглядит как демонстрация понимания воронки — это считано и нормально для учебной задачи.</li></ul>
+      </div>
+    </div>
+    <div class="main-comment">Сильная работа с ярким инсайтом и хорошим креативом. Основная зона роста — фокус и приоритизация.</div>
+    <div class="image-block"><img src="assets/drenazhnaya-voda4-visual.png" alt="дренажная вода4 — визуализация"><div class="caption">Визуализация идеи через GPT. В таких кейсах полезно быстро проверять креатив визуально: сразу видно, работает ли идея в реальности.</div></div>
+    <button class="toggle close" type="button" aria-expanded="true">Свернуть ↑</button>
+  </div>
+</section>
+<section class="card" data-status="Сдал с комментариями">
+  <div class="card-head">
+    <div>
+      <div class="eyebrow">Авиасейлс — «Отсюда до дома один клик»</div>
+      <h2>WW Team</h2>
+      <p class="summary-text">Крепкая, логичная работа с хорошим выбором сегмента, но без яркой маркетинговой идеи.</p>
+      <div class="tags-line"><b>Что особенно получилось:</b> <span class="tag">сегмент</span><span class="tag">каналы</span><span class="tag">каскад</span></div>
+    </div>
+    <div class="side">
+      <span class="status comments">🟡 Сдал с комментариями</span>
+      <span class="grade">Средняя / выше средней</span>
+      <button class="toggle" type="button" aria-expanded="false">Подробнее ↓</button>
+    </div>
+  </div>
+  <div class="details">
+    <div class="cols">
+      <div class="box">
+        <h3>Что получилось</h3>
+        <ul><li>Хорошее системное мышление и аккуратный каскад: логика не разваливается.</li><li>Понимание продукта как инструмента, а не просто бренда.</li><li>Сильный выбор сегмента: молодёжь и студенты, с которыми такие бренды часто не работают.</li><li>Адекватный подбор каналов под сегмент: видно, что воронка продумана под конкретную аудиторию.</li></ul>
+      </div>
+      <div class="box">
+        <h3>Что можно улучшить</h3>
+        <ul><li>Не хватает сильного инсайта.</li><li>Сообщение слишком рациональное: больше объясняет, чем вовлекает.</li><li>Креатив выглядит банально и не создаёт эмоционального крючка.</li></ul>
+      </div>
+    </div>
+    <div class="main-comment">Вы правильно выбрали нестандартный сегмент и хорошо подумали про каналы под него. Основная зона роста — инсайт и креатив.</div>
+    
+    <button class="toggle close" type="button" aria-expanded="true">Свернуть ↑</button>
+  </div>
+</section>
+<section class="card" data-status="Сдал с комментариями">
+  <div class="card-head">
+    <div>
+      <div class="eyebrow">Самокат</div>
+      <h2>Четверо против логики</h2>
+      <p class="summary-text">Нормальная работа с понятной логикой, но без сильного отличия и эффекта «вау».</p>
+      <div class="tags-line"><b>Что особенно получилось:</b> <span class="tag">сценарии потребления</span><span class="tag">воронка</span></div>
+    </div>
+    <div class="side">
+      <span class="status comments">🟡 Сдал с комментариями</span>
+      <span class="grade">Средняя оценка</span>
+      <button class="toggle" type="button" aria-expanded="false">Подробнее ↓</button>
+    </div>
+  </div>
+  <div class="details">
+    <div class="cols">
+      <div class="box">
+        <h3>Что получилось</h3>
+        <ul><li>Понятная и логичная идея: Самокат как способ не ходить в магазин.</li><li>Адекватный выбор сегмента.</li><li>Хорошая работа с конкретными сценариями потребления: паста, кино-вечер, завтрак на двоих.</li><li>Видно понимание структуры воронки.</li></ul>
+      </div>
+      <div class="box">
+        <h3>Что можно улучшить</h3>
+        <ul><li>Инсайт остаётся на базовом уровне: «не хочу тратить время на магазин».</li><li>Сообщение не запоминается.</li><li>Креатив не собран в единую сильную идею.</li><li>Не хватает яркой дифференциации.</li></ul>
+      </div>
+    </div>
+    <div class="main-comment">Работа нормальная и честно сделанная. На фоне сильных работ ей не хватает более острого инсайта и выразительной идеи.</div>
+    
+    <button class="toggle close" type="button" aria-expanded="true">Свернуть ↑</button>
+  </div>
+</section>
+<section class="card" data-status="Нужна доработка">
+  <div class="card-head">
+    <div>
+      <div class="eyebrow">Московская студенческая весна</div>
+      <h2>Бананчики</h2>
+      <p class="summary-text">Есть хороший задел в сегментации, но не хватает понимания реального поведения аудитории и креатива.</p>
+      <div class="tags-line"><b>Что особенно получилось:</b> <span class="tag">названия сегментов</span><span class="tag">структура</span></div>
+    </div>
+    <div class="side">
+      <span class="status revise">🟠 Нужна доработка</span>
+      <span class="grade">Ниже средней</span>
+      <button class="toggle" type="button" aria-expanded="false">Подробнее ↓</button>
+    </div>
+  </div>
+  <div class="details">
+    <div class="cols">
+      <div class="box">
+        <h3>Что получилось</h3>
+        <ul><li>Хорошо названы сегменты: «Малышарики» и «Самозванцы».</li><li>Есть попытка описать барьеры аудитории: страх, стыд, неуверенность.</li><li>Видно, что команда старалась применить структуру воронки.</li></ul>
+      </div>
+      <div class="box">
+        <h3>Что можно улучшить</h3>
+        <ul><li>Слабая проработка поведения: «думаю, но не делаю» → «оставляю заявку» — это не смена поведения.</li><li>Не исследовано, как аудитория сейчас решает задачу и какие есть конкурирующие сценарии.</li><li>Сообщение сформулировано неправильно: это должно быть то, что остаётся у людей в голове.</li><li>Не выполнена задача с роликом: нет полноценного сценария и визуальной идеи.</li><li>Креатив не раскрывает потенциал сегментов.</li></ul>
+      </div>
+    </div>
+    <div class="main-comment">Есть хороший задел в сегментации, но не хватает ключевого: понимания реального поведения аудитории и умения превратить это в сильную идею.</div>
+    
+    <button class="toggle close" type="button" aria-expanded="true">Свернуть ↑</button>
+  </div>
+</section>
+<section class="card" data-status="Нужна доработка">
+  <div class="card-head">
+    <div>
+      <div class="eyebrow">Перекрёсток</div>
+      <h2>Здесь могла быть ваша реклама</h2>
+      <p class="summary-text">Есть сильный инсайт, но он не доведён до стратегии и креатива.</p>
+      <div class="tags-line"><b>Что особенно получилось:</b> <span class="tag">инсайт</span></div>
+    </div>
+    <div class="side">
+      <span class="status revise">🟠 Нужна доработка</span>
+      <span class="grade">Ниже средней</span>
+      <button class="toggle" type="button" aria-expanded="false">Подробнее ↓</button>
+    </div>
+  </div>
+  <div class="details">
+    <div class="cols">
+      <div class="box">
+        <h3>Что получилось</h3>
+        <ul><li>Есть сильный и живой инсайт: чувство вины за «пластиковую» еду.</li><li>Креативная идея с переходом «искусственное → настоящее» потенциально рабочая.</li></ul>
+      </div>
+      <div class="box">
+        <h3>Что можно улучшить</h3>
+        <ul><li>В каскаде на уровне маркетинга и коммуникации написано одно и то же — так не может быть.</li><li>У сегмента нет названия, хотя это было частью задания.</li><li>Линия «кормить близких» не раскрыта в креативе, хотя могла бы сделать идею сильнее.</li><li>Сообщение «настоящие продукты» слишком общее и не отличает Перекрёсток.</li><li>Работа выглядит как хорошая заготовка, а не готовое решение.</li></ul>
+      </div>
+    </div>
+    <div class="main-comment">Есть сильный инсайт, но он не доведён до стратегии и креатива. В текущем виде работа требует доработки.</div>
+    
+    <button class="toggle close" type="button" aria-expanded="true">Свернуть ↑</button>
+  </div>
+</section>
+  </section>
+  <div class="footer">Файл можно положить в репозиторий как <code>index.html</code> и опубликовать через GitHub Pages.</div>
+</main>
+<script>
+document.querySelector('.students-toggle').addEventListener('click', function(){
+  const panel = document.querySelector('.students-panel');
+  panel.classList.toggle('open');
+  this.querySelector('span').textContent = panel.classList.contains('open') ? 'Скрыть ↑' : 'Показать ↓';
+});
+document.querySelectorAll('.card .toggle').forEach(btn => {
+  btn.addEventListener('click', () => {
+    const card = btn.closest('.card');
+    const open = !card.classList.contains('open');
+    card.classList.toggle('open', open);
+    card.querySelectorAll('.toggle').forEach(b => {
+      b.setAttribute('aria-expanded', open ? 'true' : 'false');
+      if (!b.classList.contains('close')) b.textContent = open ? 'Свернуть ↑' : 'Подробнее ↓';
+    });
+  });
+});
+document.querySelectorAll('.filter').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.filter').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    const f = btn.dataset.filter;
+    document.querySelectorAll('.card').forEach(card => {
+      card.style.display = (f === 'all' || card.dataset.status === f) ? '' : 'none';
+    });
+  });
+});
+</script>
+</body>
+</html>
